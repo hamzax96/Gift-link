@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Beenish 💖 Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Comic Sans MS", "Poppins", cursive;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 35px 40px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+        max-width: 380px;
+        position: relative;
+    }
+
+    .kitty {
+        font-size: 75px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        color: #ff4d88;
+        font-size: 21px;
+        margin-bottom: 30px;
+        line-height: 1.4;
+    }
+
+    .buttons {
+        position: relative;
+        height: 90px;
+    }
+
+    button {
+        padding: 13px 28px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    #yesBtn {
+        background: #ff4d88;
+        color: white;
+        box-shadow: 0 8px 20px rgba(255,77,136,0.4);
+    }
+
+    #noBtn {
+        background: #ddd;
+        color: #333;
+        position: absolute;
+        left: 210px;
+        top: 0;
+    }
+
+    .final {
+        display: none;
+        color: #ff4d88;
+        font-size: 20px;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="kitty">🎀🐱</div>
+
+    <h1>
+        Hey Beenish 💕<br>
+        Do you wanna be Hamza’s<br>
+        Valentine this year? 💖
+    </h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div class="final" id="finalMessage">
+        YAYYY 💖💐<br>
+        Beenish, you just made Hamza the happiest guy ever 🥰
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 120);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+        document.querySelector(".buttons").style.display = "none";
+        document.getElementById("finalMessage").style.display = "block";
+    });
+</script>
+
+</body>
+</html>
